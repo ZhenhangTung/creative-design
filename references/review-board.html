@@ -11,11 +11,8 @@
       --board-ink: #f5f5f5;
       --board-muted: #a3a3a3;
       --board-line: #2a2a2a;
-      --board-soft: #141414;
       --board-hover: #1d1d1d;
       --board-after: #93c5fd;
-      --replay-rejected: #f3a79a;
-      --replay-reverted: #a8c8bc;
     }
     @media (prefers-color-scheme: light) {
       :root {
@@ -24,11 +21,8 @@
         --board-ink: #171717;
         --board-muted: #525252;
         --board-line: #dedede;
-        --board-soft: #f0f0f0;
         --board-hover: #e8e8e8;
         --board-after: #2563eb;
-        --replay-rejected: #9b3c30;
-        --replay-reverted: #386857;
       }
     }
     [hidden] { display: none !important; }
@@ -61,7 +55,6 @@
       min-block-size: 20rem;
       padding: var(--preview-padding);
     }
-    .review-board__evolution,
     .review-board__references,
     .review-board__before {
       padding: 0.625rem 1rem;
@@ -71,79 +64,13 @@
     }
     .review-board__stage summary { cursor: pointer; }
     .review-board__preview > * { max-inline-size: 100%; }
-    .review-board__stage[data-replaying] > .review-board__preview {
-      background: radial-gradient(circle, color-mix(in srgb, var(--board-muted) 36%, transparent) 0.65px, transparent 0.8px) 0 0 / 15px 15px var(--board-soft);
-    }
-    .review-board__capture {
+    .review-board__baseline {
       display: block;
-      box-sizing: border-box;
       inline-size: 100%;
-      max-block-size: calc(20rem - var(--preview-padding) - var(--preview-padding));
-      object-fit: contain;
+      min-block-size: 20rem;
       border: 0;
-      border-radius: 0.375rem;
     }
-    iframe.review-board__capture { block-size: 18rem; }
-    .review-board__frame-comparison {
-      display: grid;
-      inline-size: 100%;
-      min-inline-size: 0;
-    }
-    .review-board__frame-comparison > img { grid-area: 1 / 1; }
-    .review-board__frame-comparison[data-show-before] > [data-replay-capture] { visibility: hidden; }
-    .review-board__timeline {
-      flex: 1 1 6rem;
-      box-sizing: border-box;
-      min-inline-size: 3rem;
-      margin: 0;
-      min-block-size: 1.75rem;
-      accent-color: var(--board-after);
-    }
-    .review-board__timeline:focus-visible {
-      outline: 2px solid var(--board-after);
-      outline-offset: 3px;
-    }
-    .review-board__step-note {
-      margin: 0.25rem 0 0;
-      color: var(--board-muted);
-    }
-    .review-board__step-note a { color: var(--board-after); text-underline-offset: 0.15em; }
-    .review-board__step-note ul { margin: 0.5rem 0 0; padding-inline-start: 1.25rem; }
-    .review-board__step-kind, .review-board__step-change { color: var(--board-muted); }
-    .review-board__step-kind { margin: 0.75rem 0 0; font-size: 0.75rem; }
-    .review-board__track {
-      display: flex;
-      gap: 0.5rem;
-      margin-block: 0.75rem 0.25rem;
-      padding: 0.25rem;
-      overflow-x: auto;
-    }
-    .review-board__event {
-      flex: 0 0 7rem;
-      align-self: stretch;
-      padding: 0.5rem;
-      text-align: start;
-      border: 1px solid var(--board-line);
-      border-radius: 0.375rem;
-      background: var(--board-soft);
-      color: var(--board-ink);
-      font-size: 0.75rem;
-      cursor: pointer;
-      overflow-wrap: anywhere;
-    }
-    .review-board__event img { width: 100%; height: 2.75rem; object-fit: contain; display: block; margin-block-end: 0.25rem; }
-    .review-board__event:hover { background: var(--board-hover); }
-    .review-board__event[aria-current="step"] { border-color: var(--board-after); }
-    .review-board__event[data-outcome="rejected"], [data-outcome="rejected"] > .review-board__step-status { color: var(--replay-rejected); }
-    .review-board__event[data-outcome="reverted"], [data-outcome="reverted"] > .review-board__step-status { color: var(--replay-reverted); }
-    .review-board__preview [data-replay-highlight]:not(:focus-visible) {
-      outline: 2px dashed var(--board-after);
-      outline-offset: 4px;
-    }
-    .review-board__step-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 0.75rem; }
-    .review-board__step-actions button,
-    .review-board__actions button,
-    .review-board__replay {
+    .review-board__actions button {
       padding: 0.5rem 0.75rem;
       border: 1px solid var(--board-muted);
       border-radius: 0.375rem;
@@ -151,17 +78,7 @@
       color: var(--board-ink);
       cursor: pointer;
     }
-    .review-board__step-actions button:hover,
-    .review-board__actions button:hover,
-    .review-board__replay:hover { background: var(--board-hover); }
-    .review-board__replay { margin: 0 1rem 0.75rem; }
-    .review-board__step-actions button:disabled {
-      border-color: var(--board-line);
-      color: var(--board-muted);
-      cursor: default;
-    }
-    .review-board__step-actions [data-evolution="play"]:enabled { background: var(--board-ink); color: var(--board-background); }
-    .review-board__step-status { min-block-size: 1.5em; margin: 0.25rem 0 0; font-size: 1rem; }
+    .review-board__actions button:hover { background: var(--board-hover); }
     .review-board__references article { margin-block-start: 0.75rem; }
     .review-board__references article p { margin: 0.375rem 0; }
     .review-board__references :is(img, video) {
@@ -185,49 +102,22 @@
     <h1 class="review-board__title" id="review-board-title">{{concept_name}}</h1>
     <p class="review-board__axis">{{concept_axis}}</p>
     <article class="review-board__stage" aria-labelledby="review-board-title">
-      <div class="review-board__preview" role="group" aria-label="方案预览"></div>
-      <button class="review-board__replay" type="button" aria-keyshortcuts="R">重播演进</button>
-      <details class="review-board__evolution">
-        <summary>设计回放</summary>
-        <p class="review-board__replay-unavailable" hidden>本方向暂无探索时保存的中间记录。</p>
-        <div class="review-board__step-actions" role="group" aria-label="设计回放步骤">
-          <button type="button" data-evolution="play">播放</button>
-          <button type="button" data-evolution="pause" hidden>暂停</button>
-          <button type="button" data-evolution="previous">上一步</button>
-          <input class="review-board__timeline" type="range" min="0" step="1" aria-label="设计回放时间轴" aria-describedby="review-board-step-note">
-          <button type="button" data-evolution="next">下一步</button>
-          <button type="button" data-evolution="speed" aria-label="播放速度 1×">1×</button>
-          <button type="button" data-evolution="compare" aria-pressed="false" hidden>显示修改前</button>
-        </div>
-        <div class="review-board__track" role="group" aria-label="设计事件"></div>
-        <div class="review-board__step-details">
-          <p class="review-board__step-kind" hidden></p>
-          <p class="review-board__step-status" role="status"></p>
-          <div class="review-board__step-note" id="review-board-step-note"></div>
-          <p class="review-board__step-change" hidden></p>
-        </div>
-      </details>
+      <div class="review-board__preview" role="group" aria-label="方案预览">
+        <!-- 在此嵌入可操作的组件原型 -->
+      </div>
       <details class="review-board__references" hidden>
         <summary>设计参考</summary>
         <!-- 填入本方向已核验的参考或设计推导 -->
       </details>
       <details class="review-board__before">
         <summary>查看 Before 基线</summary>
-        <div class="review-board__preview" role="group" aria-label="Before 基线预览" id="review-board-before-preview"></div>
+        <div class="review-board__preview">
+          <iframe class="review-board__baseline" src="../before.html" title="Before 基线预览" loading="lazy" sandbox="allow-scripts"></iframe>
+        </div>
       </details>
     </article>
-    <template id="review-board-base">
-      <!-- replay:base:start -->
-      <!-- replay:base:end -->
-    </template>
-    <template id="review-board-steps">
-      <ol>
-        <!-- replay:steps:start -->
-        <!-- replay:steps:end -->
-      </ol>
-    </template>
     <div class="review-board__feedback">
-      <p class="review-board__hint" id="review-board-hint">按 R 重播设计演进。发散与收敛以此方案为起点。</p>
+      <p class="review-board__hint" id="review-board-hint">发散与收敛以此方案为起点。</p>
       <div class="review-board__actions" role="group" aria-label="继续探索" aria-describedby="review-board-hint">
         <button type="button" data-action="retry">重试本轮</button>
         <button type="button" data-action="diverge">发散</button>
@@ -239,259 +129,11 @@
   </main>
   <script type="module">
     const board = document.querySelector('.review-board')
-    const base = board.querySelector('#review-board-base')
-    const before = board.querySelector('#review-board-before-preview')
-    const stage = board.querySelector('.review-board__stage')
-    const preview = stage.querySelector('.review-board__preview')
-    const evolution = stage.querySelector('.review-board__evolution')
-    const timeline = evolution.querySelector('.review-board__timeline')
-    const stepNote = evolution.querySelector('.review-board__step-note')
-    const stepStatus = evolution.querySelector('.review-board__step-status')
-    const stepDetails = evolution.querySelector('.review-board__step-details')
-    const stepKind = evolution.querySelector('.review-board__step-kind')
-    const stepChange = evolution.querySelector('.review-board__step-change')
-    const unavailable = evolution.querySelector('.review-board__replay-unavailable')
-    const controls = evolution.querySelector('.review-board__step-actions')
-    const track = evolution.querySelector('.review-board__track')
-    const previous = evolution.querySelector('[data-evolution="previous"]')
-    const next = evolution.querySelector('[data-evolution="next"]')
-    const pause = evolution.querySelector('[data-evolution="pause"]')
-    const play = evolution.querySelector('[data-evolution="play"]')
-    const speed = evolution.querySelector('[data-evolution="speed"]')
-    const compare = evolution.querySelector('[data-evolution="compare"]')
-    const replay = stage.querySelector('.review-board__replay')
     const proposal = board.querySelector('#review-board-title').textContent.trim()
     const status = board.querySelector('.review-board__status')
     const manual = board.querySelector('.review-board__manual')
     const actions = board.querySelectorAll('.review-board__actions button')
     const round = Number(board.dataset.round)
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const stepDurationMs = 2500
-    const speeds = [1, 2, 0.5]
-    const outcomes = { rejected: '未采用', reverted: '已撤销' }
-    let stepIndex = 0
-    let displayedFrame
-    let timer
-    let animation
-    let playing = false
-    let speedIndex = 0
-    let remaining
-    let scheduledAt
-
-    function showFrame(target, frame, step) {
-      target.replaceChildren(frame.content.cloneNode(true))
-      target.dispatchEvent(new CustomEvent('review-board:frame', {
-        bubbles: true,
-        detail: { variant: target === before ? null : proposal, step },
-      }))
-    }
-
-    function showComparisonBefore(value) {
-      compare.setAttribute('aria-pressed', String(value))
-      preview.querySelector('[data-replay-comparison]')?.toggleAttribute('data-show-before', value)
-    }
-
-    function renderStep(index) {
-      stepIndex = index
-      const { item, frame } = steps[index]
-      const step = item.dataset.evolutionStep
-      remaining = Number(item.dataset.durationMs) || stepDurationMs
-      stage.toggleAttribute('data-replaying', index < steps.length - 1)
-      if (frame !== displayedFrame) {
-        animation?.cancel()
-        animation = undefined
-        preview.querySelector('video[data-replay-capture]')?.pause()
-        displayedFrame = frame
-        showFrame(preview, frame, step)
-        const comparison = preview.querySelector('[data-replay-comparison] > [data-replay-capture]')
-        compare.hidden = !comparison
-        if (playing && comparison && !reducedMotion.matches) {
-          animation = comparison.animate?.(
-            [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }],
-            { duration: Math.min(650, remaining), easing: 'ease-in-out' },
-          )
-          animation?.updatePlaybackRate(speeds[speedIndex])
-        }
-        if (playing) playCapture()
-      }
-      showComparisonBefore(false)
-      const title = item.querySelector('strong').textContent
-      const outcome = outcomes[item.dataset.outcome]
-      const label = outcome ? `${title}（${outcome}）` : title
-      const caption = `${index + 1} / ${steps.length} · ${label}`
-      timeline.value = index
-      timeline.setAttribute('aria-valuetext', caption)
-      stepStatus.textContent = caption
-      stepNote.replaceChildren(...item.querySelector('p').cloneNode(true).childNodes)
-      const references = item.querySelector('[data-step-references]')
-      if (references) stepNote.append(references.cloneNode(true))
-      stepDetails.dataset.outcome = item.dataset.outcome ?? ''
-      stepKind.textContent = item.dataset.kind ?? ''
-      stepKind.hidden = !stepKind.textContent
-      stepChange.textContent = item.querySelector('[data-step-change]')?.textContent ?? ''
-      stepChange.hidden = !stepChange.textContent
-      previous.disabled = index === 0
-      next.disabled = index === steps.length - 1
-      events.forEach((event, eventIndex) => {
-        if (eventIndex === index) event.setAttribute('aria-current', 'step')
-        else event.removeAttribute('aria-current')
-      })
-      const activeEvent = events[index]
-      if (activeEvent && track.clientWidth) {
-        const card = activeEvent.getBoundingClientRect()
-        const strip = track.getBoundingClientRect()
-        if (card.left < strip.left || card.right > strip.right) {
-          track.scrollLeft += card.left - strip.left - 4
-        }
-      }
-    }
-
-    function playCapture() {
-      const capture = preview.querySelector('video[data-replay-capture]')
-      if (!capture) return
-      capture.playbackRate = speeds[speedIndex]
-      void capture.play().catch(_error => {
-        // The native controls remain available when autoplay is blocked.
-      })
-    }
-
-    function clearAdvance() {
-      if (timer === undefined) return
-      window.clearTimeout(timer)
-      timer = undefined
-      remaining = Math.max(0, remaining - (performance.now() - scheduledAt) * speeds[speedIndex])
-    }
-
-    function setPlaying(value) {
-      const focus = document.activeElement
-      playing = value
-      pause.disabled = !value
-      pause.hidden = !value
-      play.hidden = value
-      if (focus === (value ? play : pause)) (value ? pause : play).focus()
-    }
-
-    function stopPlayback({ freeze = false } = {}) {
-      clearAdvance()
-      setPlaying(false)
-      preview.querySelector('video[data-replay-capture]')?.pause()
-      if (freeze) animation?.pause()
-      else animation?.finish()
-    }
-
-    function advance() {
-      if (stepIndex === steps.length - 1) {
-        stopPlayback()
-        return
-      }
-      scheduledAt = performance.now()
-      timer = window.setTimeout(() => {
-        timer = undefined
-        renderStep(stepIndex + 1)
-        advance()
-      }, remaining / speeds[speedIndex])
-    }
-
-    function startReplay() {
-      stopPlayback()
-      evolution.open = true
-      if (controls.hidden) return
-      displayedFrame = undefined
-      renderStep(0)
-      if (reducedMotion.matches) return
-      setPlaying(true)
-      playCapture()
-      advance()
-    }
-
-    function seek(index) {
-      stopPlayback()
-      renderStep(index)
-    }
-
-    function buildTrack() {
-      return steps.map(({ item, frame }, index) => {
-        const button = document.createElement('button')
-        button.type = 'button'
-        button.className = 'review-board__event'
-        const image = frame.content.querySelector('img[data-replay-capture]')
-        if (image) {
-          const thumb = image.cloneNode()
-          thumb.alt = ''
-          thumb.loading = 'lazy'
-          button.append(thumb)
-        }
-        const title = item.dataset.shortTitle?.trim() || item.querySelector('strong').textContent
-        const outcome = outcomes[item.dataset.outcome]
-        button.dataset.outcome = item.dataset.outcome ?? ''
-        button.append(`${index + 1} · ${title}${outcome ? `（${outcome}）` : ''}`)
-        button.addEventListener('click', () => seek(index))
-        return button
-      })
-    }
-
-    let frame = base
-    const savedFrames = new Map([['base', base]])
-    const steps = [...board.querySelector('#review-board-steps').content.querySelector('ol').children].map(item => {
-      const capture = item.querySelector('template[data-frame]')
-      if (capture) savedFrames.set(item.dataset.evolutionStep, capture)
-      frame = capture ?? savedFrames.get(item.dataset.frameRef) ?? frame
-      return { item, frame }
-    })
-    controls.hidden = stepDetails.hidden = track.hidden = steps.length <= 2
-    unavailable.hidden = !controls.hidden
-    play.disabled = speed.disabled = reducedMotion.matches
-    const events = controls.hidden ? [] : buildTrack()
-    track.replaceChildren(...events)
-    timeline.max = steps.length - 1
-
-    replay.addEventListener('click', startReplay)
-    play.addEventListener('click', () => {
-      if (stepIndex === steps.length - 1) {
-        startReplay()
-        return
-      }
-      setPlaying(true)
-      showComparisonBefore(false)
-      animation?.play()
-      playCapture()
-      advance()
-    })
-    speed.addEventListener('click', () => {
-      clearAdvance()
-      speedIndex = (speedIndex + 1) % speeds.length
-      const label = `${speeds[speedIndex]}×`
-      speed.textContent = label
-      speed.setAttribute('aria-label', `播放速度 ${label}`)
-      animation?.updatePlaybackRate(speeds[speedIndex])
-      if (playing) {
-        playCapture()
-        advance()
-      }
-    })
-    previous.addEventListener('click', () => seek(stepIndex - 1))
-    next.addEventListener('click', () => seek(stepIndex + 1))
-    compare.addEventListener('click', () => {
-      stopPlayback()
-      showComparisonBefore(compare.getAttribute('aria-pressed') !== 'true')
-    })
-    pause.addEventListener('click', () => stopPlayback({ freeze: true }))
-    timeline.addEventListener('input', () => seek(timeline.valueAsNumber))
-    evolution.addEventListener('toggle', () => {
-      if (!evolution.open && stepIndex < steps.length - 1) seek(steps.length - 1)
-    })
-    reducedMotion.addEventListener('change', () => {
-      play.disabled = speed.disabled = reducedMotion.matches
-      if (reducedMotion.matches) stopPlayback()
-    })
-    document.addEventListener('keydown', event => {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return
-      if (event.target instanceof Element &&
-        (event.target.isContentEditable || event.target.closest('input, textarea, select, [role="slider"], [data-board-shortcuts="off"]'))) return
-      if (event.key.toLowerCase() !== 'r') return
-      startReplay()
-      event.preventDefault()
-    })
 
     function copyUsingSelection(text) {
       if (typeof document.execCommand !== 'function') return false
@@ -545,9 +187,6 @@
         void copyInstruction(instructions[action.dataset.action])
       })
     }
-
-    showFrame(before, base, 'base')
-    renderStep(steps.length - 1)
   </script>
 </body>
 </html>
