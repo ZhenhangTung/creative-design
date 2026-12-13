@@ -1,5 +1,5 @@
 /** Capture design actions and render one direction from its saved actions. */
-import { linkSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, linkSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { extname, join } from 'node:path'
 
 const variants = ['1', '2', '3']
@@ -175,6 +175,13 @@ function render(round, directory, variant) {
   requireFact(final !== -1, `Variant ${variant} needs a recorded final prototype.`)
   const destination = join(round, variant)
   const board = join(destination, 'index.html')
+  requireFact(
+    existsSync(board),
+    `Missing board template: ${board}\n` +
+      `  render injects the replay into an existing board, so copy the template first:\n` +
+      `    mkdir -p ${destination} && cp references/review-board.html ${board}\n` +
+      `  then replace {{concept_name}} and {{concept_axis}} before rendering.`,
+  )
   const steps = journal.slice(0, final + 1).filter(({ scope }) => scope === 'all' || scope === variant)
   let html = fillSection(readFileSync(board, 'utf8'), 'base', baseline.frame.content)
   html = fillSection(html, 'steps', steps.map(renderEvent).join('\n'))
