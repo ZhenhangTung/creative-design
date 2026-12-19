@@ -133,7 +133,10 @@
     const status = board.querySelector('.review-board__status')
     const manual = board.querySelector('.review-board__manual')
     const actions = board.querySelectorAll('.review-board__actions button')
-    const round = Number(board.dataset.round)
+    // Copied boards may still carry a previous round. Standalone exports lack the directory.
+    const match = location.pathname.match(/\/rounds\/(\d+)\/\d+\/(?:index\.html)?$/)
+    const round = Number(match?.[1] ?? board.dataset.round)
+    board.dataset.round = String(round)
 
     function copyUsingSelection(text) {
       if (typeof document.execCommand !== 'function') return false
